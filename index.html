@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Specially For You!!!</title>
+  <!-- Google Fonts for original look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Kalam:wght@300;400;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            primary: ['Fredoka', 'sans-serif'],
+            handwriting: ['Kalam', 'cursive'],
+          },
+          animation: {
+            'spin-slow': 'spin 8s linear infinite',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body
+  class="font-display overflow-x-hidden bg-gradient-to-br from-[#ffeef8] via-[#e8f4fd] to-[#f0fff4] min-h-screen relative">
+
+  <!-- Twinkling stars background -->
+  <div class="stars-bg" aria-hidden="true"></div>
+  <!-- Grid paper notebook texture -->
+  <div class="grid-paper" aria-hidden="true"></div>
+
+  <!-- Continuous playing dreamy background elements (matching App.tsx layout) -->
+  <div class="fixed inset-0 pointer-events-none z-10 overflow-hidden" id="bg-dreamy-layer" aria-hidden="true">
+    <!-- Floating particles dynamically added -->
+    <div id="particles-container" class="absolute inset-0"></div>
+
+    <!-- Star icon -->
+    <svg
+      class="absolute w-[90px] h-[90px] opacity-85 left-[8%] top-[10%] animate-float-slow drop-shadow-[0_4px_12px_rgba(255,182,193,0.15)]"
+      viewBox="0 0 24 24" fill="#FFF7A1" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2l2.39 4.84L19 8.1l-3.5 3.41.82 5.04L12 15.77 7.68 16.55l.82-5.04L5 8.1l4.61-1.26L12 2z" />
+    </svg>
+    <!-- Cloud icon -->
+    <svg
+      class="absolute w-[120px] h-[120px] opacity-85 right-[10%] top-[16%] animate-float-rev drop-shadow-[0_4px_12px_rgba(255,182,193,0.15)]"
+      viewBox="0 0 24 24" fill="#B0E0E6" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M18.5 12c1.38 0 2.5 1.12 2.5 2.5S19.88 17 18.5 17H6.5C4.57 17 3 15.43 3 13.5S4.57 10 6.5 10c.28 0 .5-.22.5-.5C7 6.36 9.36 4 12.5 4S18 6.36 18 9.5c0 .28.22.5.5.5z" />
+    </svg>
+    <!-- Sparkle icon -->
+    <svg
+      class="absolute w-[70px] h-[70px] opacity-85 left-[22%] bottom-[14%] animate-pulse-tiny drop-shadow-[0_4px_12px_rgba(255,182,193,0.15)]"
+      viewBox="0 0 24 24" fill="#FFD1DC" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2l1.5 3.5L17 7l-3.5 1L12 12l-1.5-4L7 7l3.5-1L12 2z" />
+    </svg>
+    <!-- Small star icon -->
+    <svg
+      class="absolute w-[48px] h-[48px] opacity-85 right-[20%] bottom-[24%] animate-float-slow drop-shadow-[0_4px_12px_rgba(255,182,193,0.15)]"
+      viewBox="0 0 24 24" fill="#CDB4DB" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2l2.39 4.84L19 8.1l-3.5 3.41.82 5.04L12 15.77 7.68 16.55l.82-5.04L5 8.1l4.61-1.26L12 2z" />
+    </svg>
+
+    <!-- Floating hearts and text elements -->
+    <div
+      class="absolute left-[15%] top-[60%] text-[24px] opacity-60 animate-gentle-bob drop-shadow-[0_2px_8px_rgba(255,182,193,0.2)]"
+      style="animation-delay: 1s;">💕</div>
+    <div
+      class="absolute right-[12%] top-[70%] text-[24px] opacity-60 animate-gentle-bob drop-shadow-[0_2px_8px_rgba(255,182,193,0.2)]"
+      style="animation-delay: 3s;">💖</div>
+    <div
+      class="absolute left-[70%] top-[25%] text-[24px] opacity-60 animate-twinkle-spark drop-shadow-[0_2px_8px_rgba(255,182,193,0.2)]"
+      style="animation-delay: 2s;">✨</div>
+    <div
+      class="absolute right-[25%] bottom-[35%] text-[24px] opacity-60 animate-twinkle-spark drop-shadow-[0_2px_8px_rgba(255,182,193,0.2)]"
+      style="animation-delay: 4s;">🌸</div>
+  </div>
+
+  <!-- Page Container (matching React transition wrapping) -->
+  <div class="page-container min-h-screen relative z-10" id="page-container">
+
+    <!-- PAGE 0: LANDING PAGE -->
+    <section class="page-section w-full active mt-150" id="page-landing">
+      <!-- Confetti overlay for landing -->
+      <div class="fixed inset-0 pointer-events-none z-5 overflow-hidden" id="landing-confetti"></div>
+
+      <!-- Wiggle decoration -->
+      <div class="absolute top-8 left-8 animate-birthday-float z-10">
+        <div class="text-3xl">🎂</div>
+      </div>
+
+      <!-- Sparkle SVG -->
+      <svg class="absolute top-16 left-1/4 w-8 h-8 animate-sparkle-birthday opacity-80 z-10" viewBox="0 0 24 24"
+        fill="none">
+        <path d="M12 2l2.39 4.84L19 8.1l-3.5 3.41.82 5.04L12 15.77 7.68 16.55l.82-5.04L5 8.1l4.61-1.26L12 2z"
+          fill="#ff6b9d" />
+      </svg>
+
+      <!-- Main Landing Card -->
+      <div
+        class="relative w-full max-w-2xl bg-gradient-to-br from-[#FFF8E7] via-[#FFF4F8] to-[#FFF0F5] rounded-3xl shadow-2xl border-2 border-pink-200 p-4 sm:p-8 md:p-10 z-10 animate-birthday-entrance mx-auto overflow-visible">
+
+        <!-- Floating badge GIF -->
+        <div class="absolute -top-8 right-4 z-50">
+          <div class="relative">
+            <img src="imgs/intro.gif" alt="birthday celebration"
+              class="w-24 h-24 sm:w-28 sm:h-28 object-contain animate-birthday-bounce drop-shadow-lg" id="intro-gif">
+            <div class="absolute -top-2 -right-2 animate-spin-slow text-xl">🎂</div>
+          </div>
+        </div>
+
+        <!-- Window Header styling -->
+        <div class="flex items-center justify-between border-b-2 border-pink-200 pb-4 mb-6">
+          <div class="flex items-center gap-2">
+            <span
+              class="w-4 h-4 rounded-full bg-gradient-to-r from-[#ff9ec7] to-[#ff6b9d] border border-[#f081a9] animate-pulse"></span>
+            <span
+              class="w-4 h-4 rounded-full bg-gradient-to-r from-[#fff07a] to-[#f8b500] border border-[#f0cf52] animate-pulse"
+              style="animation-delay: 0.2s;"></span>
+            <span
+              class="w-4 h-4 rounded-full bg-gradient-to-r from-[#b1f2b1] to-[#70ff70] border border-[#92d992] animate-pulse"
+              style="animation-delay: 0.4s;"></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <p class="text-sm font-bold text-[#9a4c73]">Happy Birthday!</p>
+          </div>
+          <div class="w-16"></div>
+        </div>
+
+        <!-- Body Content -->
+        <div class="text-center space-y-6 relative z-10">
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-black leading-snug">
+            <span class="bg-[#f04299] bg-clip-text text-transparent" id="landing-title-text">Happy Birthday,
+              Beautiful!</span>
+            <span class="ml-2" id="landing-title-emoji">🎂✨</span>
+          </h1>
+
+          <div class="text-[#1b0d14]/80 text-base md:text-lg leading-relaxed relative mx-auto max-w-lg">
+            <p class="mb-4">Today is all about celebrating the most amazing person in my world. I've created something
+              magical just for you on your special day...</p>
+            <p class="pt-3">
+              <span class="font-semibold bg-gradient-to-r from-[#f04299] to-[#ff6b9d] bg-clip-text text-transparent"
+                id="landing-typewriter"></span>
+              <span
+                class="inline-block w-1.5 h-4 bg-gradient-to-r from-[#f04299] to-[#ff6b9d] ml-1 animate-cursor-blink"
+                id="landing-cursor"></span>
+            </p>
+          </div>
+
+          <!-- Enter button -->
+          <button id="btn-enter"
+            class="mt-6 relative inline-flex items-center justify-center px-8 py-4 rounded-full bg-[#f04299] text-white font-bold text-lg shadow-xl transition-all transform hover:scale-110 active:scale-95 hover:shadow-pink-300/60 overflow-hidden group">
+            <span
+              class="absolute inset-0 bg-[#ff6b9d] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+            <span class="relative z-10">Let's Gooo</span>
+          </button>
+
+          <!-- Sticker bottom left -->
+          <div class="absolute -bottom-8 -left-6 animate-birthday-wiggle opacity-80 pointer-events-none"
+            style="transform: rotate(-20deg); z-index: 20;">
+            <img src="imgs/intro.png" alt="Birthday decoration" class="w-24 h-auto object-contain drop-shadow-lg"
+              onerror="this.style.display='none'">
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer text -->
+      <div class="mt-8 text-sm text-[#9a4c73] text-center font-medium">
+        Made with endless love for your special day 💕
+      </div>
+    </section>
+
+    <!-- PAGE 1: LOVE LETTER / ACTIVITY PAGE -->
+    <section class="page-section w-full hidden mt-150" id="page-activity">
+      <!-- Floating pastel icons -->
+      <svg class="absolute top-10 left-10 w-8 h-8 animate-float-slow z-10" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2l2.39 4.84L19 8.1l-3.5 3.41.82 5.04L12 15.77 7.68 16.55l.82-5.04L5 8.1l4.61-1.26L12 2z"
+          fill="#FFF7A1" />
+      </svg>
+      <svg class="absolute right-10 top-16 w-10 h-10 opacity-80 animate-float z-10" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M18.5 12c1.38 0 2.5 1.12 2.5 2.5S19.88 17 18.5 17H6.5C4.57 17 3 15.43 3 13.5S4.57 10 6.5 10c.28 0 .5-.22.5-.5C7 6.36 9.36 4 12.5 4S18 6.36 18 9.5c0 .28.22.5.5.5z"
+          fill="#B0E0E6" />
+      </svg>
+      <svg class="absolute left-12 bottom-20 w-6 h-6 animate-float-slow z-10" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M12 21s-6-4.35-8.5-6.5C1.85 12.73 3 9 6 8c2.28-.75 3.5 1 6 1s3.72-1.75 6-1c3 1 4.15 4.73 2.5 6.5C18 16.65 12 21 12 21z"
+          fill="#FFD1DC" />
+      </svg>
+
+      <div class="w-full max-w-3xl px-4 sm:px-6">
+        <!-- Header -->
+        <div class="flex items-center justify-center gap-2 mb-6 animate-slideDown">
+          <div class="text-center">
+            <h2 class="text-[#f04299] text-lg sm:text-xl font-bold leading-tight">A Birthday Love Letter 💌</h2>
+            <div class="text-xs text-[#9a4c73] mt-1">From my heart to the birthday queen</div>
+          </div>
+        </div>
+
+        <!-- Envelope/Letter Wrapper -->
+        <div
+          class="bg-[#FFF8E7] rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-pink-200 shadow-xl animate-fadeIn relative">
+
+          <!-- UNOPENED ENVELOPE BLOCK -->
+          <div id="envelope-container" class="flex flex-col items-center justify-center min-h-[400px]">
+            <div class="relative cursor-pointer transition-all duration-800 transform hover:scale-105 hover:-rotate-1"
+              id="envelope-interactive">
+              <!-- Envelope body -->
+              <div class="relative w-80 h-56 mx-auto">
+                <div
+                  class="absolute inset-0 bg-gradient-to-br from-[#FFE4E6] to-[#FFF0F5] rounded-lg shadow-lg border-2 border-pink-200 z-10">
+                </div>
+                <!-- Envelope Flap -->
+                <div
+                  class="absolute -top-1 left-0 right-0 h-28 bg-gradient-to-br from-[#FFD1DC] to-[#FFC0CB] origin-top transition-all duration-800 z-20"
+                  id="envelope-interactive-flap"
+                  style="clip-path: polygon(0 0, 100% 0, 50% 100%); border-radius: 8px 8px 0 0;"></div>
+                <!-- Seal -->
+                <div
+                  class="absolute top-12 left-1/2 transform -translate-x-1/2 w-12 h-12 bg-[#f04299] rounded-full flex items-center justify-center text-white text-xl shadow-md animate-pulse z-30"
+                  id="envelope-interactive-seal">💌</div>
+                <!-- Letter Peeking -->
+                <div
+                  class="absolute top-4 left-1/2 transform -translate-x-1/2 w-72 h-48 bg-white rounded shadow-md z-0 border border-pink-100 hidden"
+                  id="envelope-interactive-peek"></div>
+                <!-- Hearts decorative -->
+                <div class="absolute -top-2 -right-2 text-pink-300 text-sm animate-bounce-slow z-30">💕</div>
+                <div class="absolute -bottom-2 -left-2 text-pink-300 text-xs animate-bounce-slow z-30"
+                  style="animation-delay: 0.5s;">💖</div>
+              </div>
+            </div>
+
+            <div class="text-center mt-6" id="envelope-caption-instructions">
+              <p class="text-sm text-[#9a4c73] mb-2">Click to open your birthday surprise</p>
+              <div
+                class="inline-block px-4 py-2 bg-pink-50 rounded-full text-xs font-medium text-[#f04299] border border-pink-200 animate-pulse">
+                Birthday Special Delivery 🎂
+              </div>
+            </div>
+          </div>
+
+          <!-- WRITTEN LETTER BLOCK -->
+          <div id="letter-container" class="min-h-[400px] relative animate-fadeIn hidden">
+            <div class="bg-white rounded-xl p-6 sm:p-8 shadow-inner border border-pink-100 min-h-[350px] relative">
+              <!-- Paper texture -->
+              <div
+                class="absolute inset-0 opacity-10 bg-gradient-to-br from-pink-50 to-transparent rounded-xl pointer-events-none">
+              </div>
+
+              <!-- Letter sticker image -->
+              <div class="absolute -top-6 -right-6 animate-float-slow opacity-80 pointer-events-none z-30"
+                style="transform: rotate(15deg);">
+                <img src="imgs/letter.png" alt="Love" class="w-24 h-auto object-contain drop-shadow-lg"
+                  onerror="this.style.display='none'">
+              </div>
+
+              <!-- Content Header -->
+              <div class="relative z-10">
+                <div class="flex items-center justify-between mb-4 pb-3 border-b border-pink-100 relative">
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-full bg-[#f04299] flex items-center justify-center text-white text-sm">
+                      💝</div>
+                    <span class="text-sm font-semibold text-[#9a4c73]">To My Birthday Princess</span>
+                  </div>
+                </div>
+
+                <!-- Text handwriting body -->
+                <div class="font-handwriting text-sm sm:text-base leading-relaxed text-[#1b0d14] pb-6 pt-6">
+                  <div class="mb-4 text-[#f04299] font-medium">My dearest birthday girl,</div>
+                  <div class="mb-4 text-justify whitespace-pre-line" style="text-indent: 2rem;">
+                    Today marks another year of your incredible existence, and I couldn't be more grateful to celebrate
+                    it with you.
+                    You bring so much joy, laughter, and love into this world - and into my life. You deserve all the
+                    magic, all the dreams, and all the love this world has to offer. 💕
+                  </div>
+                  <!-- signature with typewriter -->
+                  <div class="mt-6 ml-auto w-fit">
+                    <div class="font-medium text-[#f04299]">
+                      <span id="letter-signature-text"></span>
+                      <span class="inline-block w-1 h-5 bg-[#f04299] ml-1 animate-cursor-blink"
+                        id="letter-signature-cursor"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Perforated Stamp -->
+              <div class="absolute bottom-2 left-2 transform -rotate-12 animate-float-slow opacity-40"
+                id="letter-stamp-holder"></div>
+
+              <!-- Sparkles -->
+              <div class="absolute top-4 left-4 text-pink-300 opacity-30 text-xs animate-float-slow">✨</div>
+              <div class="absolute bottom-16 right-4 text-pink-300 opacity-30 text-xs animate-float-slow"
+                style="animation-delay: 1s;">💕</div>
+            </div>
+
+            <!-- Continue button -->
+            <div class="flex justify-center mt-6 animate-slideUp hidden" id="letter-continue-block">
+              <button id="btn-activity-next"
+                class="inline-flex items-center justify-center px-8 py-3 rounded-full bg-[#f04299] text-white font-semibold shadow-md transition-all transform hover:scale-105 active:scale-95 hover:shadow-pink-300/50 focus:outline-none focus:ring-4 focus:ring-pink-300">
+                Continue It ✨
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: CAKE CUTTING -->
+    <section class="page-section w-full hidden" id="page-cake">
+      <!-- Floating icons -->
+      <svg class="absolute top-12 left-8 w-8 h-8 animate-float-slow z-10" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2l2.39 4.84L19 8.1l-3.5 3.41.82 5.04L12 15.77 7.68 16.55l.82-5.04L5 8.1l4.61-1.26L12 2z"
+          fill="#FFF7A1" />
+      </svg>
+      <div class="absolute right-10 top-16 animate-birthday-float z-10">
+        <div class="text-2xl">🎈</div>
+      </div>
+      <div class="absolute left-12 bottom-24 animate-birthday-float z-10" style="animation-delay: 1s;">
+        <div class="text-2xl">🎉</div>
+      </div>
+
+      <!-- Confetti and Sparkles -->
+      <div class="fixed inset-0 pointer-events-none z-50" id="cake-confetti-container"></div>
+      <div class="fixed inset-0 pointer-events-none z-40" id="cake-sparkles-container"></div>
+
+      <div class="w-full max-w-4xl px-4 sm:px-6 relative z-10">
+        <!-- Header -->
+        <div class="text-center mb-8 animate-slideDown">
+          <h2 class="text-[#f04299] text-2xl sm:text-3xl font-bold leading-tight mb-2">It's Cake Time! 🎂</h2>
+          <div class="text-sm text-[#9a4c73]">Make your birthday wish come true!</div>
+        </div>
+
+        <div class="bg-[#FFF8E7] rounded-3xl p-4 sm:p-8 border border-pink-200 shadow-xl animate-fadeIn relative z-20">
+
+          <!-- STEP 1: INTERACTIVE CUTTING -->
+          <div id="cake-cutting-stage" class="space-y-6 animate-slideUp">
+            <div class="text-center mb-6">
+              <p class="text-lg text-[#1b0d14] font-medium mb-2">Cut your birthday cake, birthday girl! 🔪</p>
+              <p class="text-sm text-[#9a4c73] mb-4">Draw a line across the middle of the cake to cut it ✂️</p>
+
+              <!-- Progress indicator -->
+              <div class="text-sm text-[#f04299] font-medium bg-white/80 px-4 py-2 rounded-full inline-block hidden"
+                id="cake-progress-badge">
+                Cutting Progress: <span id="cake-progress-percent">0</span>% <span class="text-yellow-500 font-semibold"
+                  id="cake-progress-incentive">- Almost there!</span>
+              </div>
+            </div>
+
+            <!-- Cake container with drag events -->
+            <div class="flex justify-center">
+              <div class="relative select-none touch-none bg-transparent w-[300px] h-[250px]"
+                id="cake-interactive-board" style="cursor: grab;">
+
+                <!-- Exact Cake nested vector elements from Cake.tsx -->
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+                  <div class="cake-wrapper">
+                    <div class="cake">
+                      <div class="plate"></div>
+                      <div class="layer layer-bottom"></div>
+                      <div class="layer layer-middle"></div>
+                      <div class="layer layer-top"></div>
+                      <div class="icing"></div>
+                      <div class="drip drip1"></div>
+                      <div class="drip drip2"></div>
+                      <div class="drip drip3"></div>
+                      <div class="candle" id="cake-candle-body">
+                        <div class="flame"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dash guide -->
+                <div class="absolute bg-yellow-200 opacity-40 animate-pulse pointer-events-none"
+                  style="top: 35%; left: 10%; width: 80%; height: 20%; border-radius: 8px; border: 2px dashed #ffd700;"
+                  id="cake-cutting-guide"></div>
+                <div
+                  class="absolute top-2 left-2 text-xs text-[#9a4c73] bg-white/90 px-2 py-1 rounded shadow-sm pointer-events-none">
+                  Drag here to cut! ✂️</div>
+
+                <!-- Drawing SVG -->
+                <svg class="absolute top-0 left-0 w-full h-full pointer-events-none z-10">
+                  <path id="cake-drawing-path" d="" stroke="#ff6b6b" stroke-width="4" fill="none" opacity="0.8"
+                    style="filter: drop-shadow(0 0 6px rgba(255,107,107,0.6));" />
+                </svg>
+
+                <!-- Cut Success Overlay -->
+                <div
+                  class="absolute inset-0 flex items-center justify-center bg-white/40 backdrop-blur-sm rounded-lg z-30 hidden"
+                  id="cake-cut-success-card">
+                  <div class="text-center">
+                    <div class="text-5xl mb-2 animate-bounce">🎉</div>
+                    <div class="text-xl font-bold text-[#f04299]">Perfect Cut! 🎉</div>
+                    <div class="text-sm text-[#9a4c73]">May this year bring you everything your heart desires! ✨</div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: MAKE WISH -->
+          <div id="cake-wish-stage" class="text-center space-y-6 animate-slideUp hidden">
+            <div class="flex justify-center mb-6">
+              <div class="relative">
+                <img src="imgs/happybday.gif" alt="Make a wish"
+                  class="w-64 h-48 object-cover rounded-2xl shadow-lg border-4 border-pink-200" id="cake-wish-gif">
+              </div>
+            </div>
+
+            <div class="text-center">
+              <div class="text-5xl mb-4 animate-bounce">🎂</div>
+            </div>
+            <h3 class="text-2xl font-bold text-[#f04299] mb-2">Time to Make a Wish! ✨</h3>
+            <p class="text-lg text-[#1b0d14] font-medium mb-4">Close your eyes and make your birthday wish! 🌟</p>
+            <p class="text-sm text-[#9a4c73] mb-6">Think of something wonderful for your new year!</p>
+
+            <button
+              class="px-8 py-4 rounded-full font-bold text-lg shadow-xl bg-[#f04299] text-white hover:scale-105 active:scale-95 hover:shadow-pink-300/60 focus:outline-none focus:ring-4 focus:ring-pink-300"
+              id="btn-make-wish">
+              I've Made My Wish! 💫
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: CHILL ZONE / PLAYLIST -->
+    <section class="page-section w-full hidden" id="page-chill">
+      <!-- Floating icons -->
+      <svg class="absolute top-16 left-8 w-10 h-10 animate-float-slow z-10" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2l2.39 4.84L19 8.1l-3.5 3.41.82 5.04L12 15.77 7.68 16.55l.82-5.04L5 8.1l4.61-1.26L12 2z"
+          fill="#FFF7A1" />
+      </svg>
+      <svg class="absolute right-10 top-20 w-12 h-12 opacity-80 animate-float z-10" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M20 17.58A4.42 4.42 0 0115.58 22H7.42A4.42 4.42 0 013 17.58 4.5 4.5 0 017.5 13H8a5 5 0 019.9-1.2A3.5 3.5 0 0120 17.58z"
+          fill="#B0E0E6" />
+      </svg>
+      <svg class="absolute left-16 bottom-32 w-8 h-8 animate-float-slow z-10" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M12 21s-6-4.35-8.5-6.5C1.85 12.73 3 9 6 8c2.28-.75 3.5 1 6 1s3.72-1.75 6-1c3 1 4.15 4.73 2.5 6.5C18 16.65 12 21 12 21z"
+          fill="#FFD1DC" />
+      </svg>
+
+      <div class="w-full max-w-4xl mx-auto px-4 sm:px-6">
+        <!-- Header -->
+        <div class="flex items-center justify-center gap-3 mb-6">
+          <div class="text-center">
+            <h2 class="text-[#f04299] text-lg font-bold leading-tight">Birthday Vibes Playlist 🎵</h2>
+            <div class="text-xs text-[#9a4c73]">Songs to celebrate your special day</div>
+          </div>
+        </div>
+
+        <div class="bg-[#FFF8E7] rounded-2xl p-4 sm:p-5 md:p-6 border border-pink-200 shadow-md animate-fadeIn mx-auto">
+
+          <!-- NOW PLAYING BAR -->
+          <div class="mb-6 h-20 flex items-center justify-center">
+            <div class="text-base text-[#9a4c73] font-medium text-center" id="audio-placeholder-label">
+              Choose your birthday soundtrack ✨
+            </div>
+
+            <div
+              class="flex relative z-20 items-center gap-4 p-3 rounded-lg bg-white/70 border border-pink-100 shadow-sm max-w-lg w-full mx-auto hidden"
+              id="audio-player-controls-row">
+              <div class="w-12 h-12 rounded-lg overflow-hidden bg-gray-100 flex-shrink-0 shadow-sm">
+                <img src="" alt="Album cover" class="w-full h-full object-cover" id="audio-player-album-cover">
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="text-sm font-bold text-[#1b0d14] truncate" id="audio-player-track-title">Song Title</div>
+                <div class="text-xs text-[#9a4c73] mb-2 truncate" id="audio-player-track-caption">Caption details...
+                </div>
+
+                <!-- Timeline Seek -->
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-[#9a4c73] w-8 text-left" id="audio-timer-current">0:00</span>
+                  <input type="range" min="0" max="100" value="0"
+                    class="flex-1 h-1 accent-[#f04299] appearance-none bg-pink-100 rounded-full cursor-pointer"
+                    id="audio-timeline-seek">
+                  <span class="text-xs text-[#9a4c73] w-8 text-right" id="audio-timer-duration">0:00</span>
+                </div>
+              </div>
+
+              <!-- Play pause toggle button -->
+              <button
+                class="w-10 h-10 rounded-full flex items-center justify-center shadow-md transition-all transform bg-white text-[#f04299] border border-pink-200 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-pink-300"
+                id="audio-btn-play-pause">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" id="audio-toggle-svg-icon">
+                  <path d="M8 5v14l11-7z" fill="currentColor" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- CAROUSEL TRACK LIST -->
+          <div class="mb-8">
+            <div class="relative max-w-4xl mx-auto">
+
+              <!-- Arrow left -->
+              <button
+                class="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white shadow-lg border border-pink-200 flex items-center justify-center transition-all text-[#f04299] hover:scale-110 disabled:text-gray-300 disabled:cursor-not-allowed"
+                id="playlist-carousel-arrow-left" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </button>
+
+              <!-- Arrow right -->
+              <button
+                class="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white shadow-lg border border-pink-200 flex items-center justify-center transition-all text-[#f04299] hover:scale-110 disabled:text-gray-300 disabled:cursor-not-allowed"
+                id="playlist-carousel-arrow-right">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </button>
+
+              <!-- Track cards slider container -->
+              <div class="flex gap-4 overflow-x-auto scroll-smooth px-14 py-2 justify-start scrollbar-none"
+                id="playlist-carousel-track-slider" style="-ms-overflow-style: none; scrollbar-width: none;">
+
+                <!-- Track Card 1 -->
+                <div
+                  class="group relative cursor-pointer transform transition-all duration-300 flex-shrink-0 w-56 playlist-carousel-track-item"
+                  data-index="0">
+                  <div
+                    class="relative bg-white rounded-xl p-4 border-2 shadow-lg border-pink-100 hover:border-pink-200 hover:shadow-xl transition-all duration-300 track-card-outline">
+                    <div class="relative mb-3">
+                      <div class="w-full aspect-square rounded-lg overflow-hidden bg-gray-100 shadow-md">
+                        <img src="musiccover/music1.jpg" alt="Dil Ka Jo Haal Hai" class="w-full h-full object-cover">
+                      </div>
+                      <div
+                        class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div class="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M8 5v14l11-7z" fill="#f04299" />
+                          </svg>
+                        </div>
+                      </div>
+                      <!-- Wave bar play indicator -->
+                      <div class="absolute top-3 right-3 flex gap-1 hidden mini-wave-bar">
+                        <div class="w-1 h-3 bg-[#f04299] rounded-full animate-music-bar-1"></div>
+                        <div class="w-1 h-3 bg-[#f04299] rounded-full animate-music-bar-2"></div>
+                        <div class="w-1 h-3 bg-[#f04299] rounded-full animate-music-bar-3"></div>
+                      </div>
+                    </div>
+                    <div class="text-center">
+                      <div class="font-bold text-[#1b0d14] mb-1 text-sm">Dil Ka Jo Haal Hai</div>
+                      <div class="text-xs text-[#9a4c73] leading-relaxed">Here's to making this year unforgettable 🌟
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Track Card 2 -->
+                <div
+                  class="group relative cursor-pointer transform transition-all duration-300 flex-shrink-0 w-56 playlist-carousel-track-item"
+                  data-index="1">
+                  <div
+                    class="relative bg-white rounded-xl p-4 border-2 shadow-lg border-pink-100 hover:border-pink-200 hover:shadow-xl transition-all duration-300 track-card-outline">
+                    <div class="relative mb-3">
+                      <div class="w-full aspect-square rounded-lg overflow-hidden bg-gray-100 shadow-md">
+                        <img src="musiccover/music2.jpg" alt="Dil Cheeze Tujhe Dedi" class="w-full h-full object-cover">
+                      </div>
+                      <div
+                        class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div class="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M8 5v14l11-7z" fill="#f04299" />
+                          </svg>
+                        </div>
+                      </div>
+                      <div class="absolute top-3 right-3 flex gap-1 hidden mini-wave-bar">
+                        <div class="w-1 h-3 bg-[#f04299] rounded-full animate-music-bar-1"></div>
+                        <div class="w-1 h-3 bg-[#f04299] rounded-full animate-music-bar-2"></div>
+                        <div class="w-1 h-3 bg-[#f04299] rounded-full animate-music-bar-3"></div>
+                      </div>
+                    </div>
+                    <div class="text-center">
+                      <div class="font-bold text-[#1b0d14] mb-1 text-sm">Dil Cheeze Tujhe Dedi</div>
+                      <div class="text-xs text-[#9a4c73] leading-relaxed">Because today is all about YOU, queen! 👑
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Track Card 3 -->
+                <div
+                  class="group relative cursor-pointer transform transition-all duration-300 flex-shrink-0 w-56 playlist-carousel-track-item"
+                  data-index="2">
+                  <div
+                    class="relative bg-white rounded-xl p-4 border-2 shadow-lg border-pink-100 hover:border-pink-200 hover:shadow-xl transition-all duration-300 track-card-outline">
+                    <div class="relative mb-3">
+                      <div class="w-full aspect-square rounded-lg overflow-hidden bg-gray-100 shadow-md">
+                        <img src="musiccover/music3.jpg" alt="If the world was ending..."
+                          class="w-full h-full object-cover">
+                      </div>
+                      <div
+                        class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div class="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M8 5v14l11-7z" fill="#f04299" />
+                          </svg>
+                        </div>
+                      </div>
+                      <div class="absolute top-3 right-3 flex gap-1 hidden mini-wave-bar">
+                        <div class="w-1 h-3 bg-[#f04299] rounded-full animate-music-bar-1"></div>
+                        <div class="w-1 h-3 bg-[#f04299] rounded-full animate-music-bar-2"></div>
+                        <div class="w-1 h-3 bg-[#f04299] rounded-full animate-music-bar-3"></div>
+                      </div>
+                    </div>
+                    <div class="text-center">
+                      <div class="font-bold text-[#1b0d14] mb-1 text-sm">If the world was ending...</div>
+                      <div class="text-xs text-[#9a4c73] leading-relaxed">Every beat celebrates your beautiful heart 💖
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Bottom Action -->
+          <div class="text-center">
+            <button
+              class="inline-flex items-center justify-center px-8 py-3 rounded-full bg-[#f04299] text-white font-semibold shadow-md transition-all transform hover:scale-105 active:scale-95 hover:shadow-pink-300/50 focus:outline-none focus:ring-4 focus:ring-pink-300"
+              id="btn-chill-next">
+              Continue to Birthday Surprises ✨
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: CARDS SECTION -->
+    <section class="page-section w-full hidden" id="page-cards">
+      <!-- Floating icons -->
+      <svg class="absolute top-8 sm:top-12 left-4 sm:left-8 w-6 sm:w-8 h-6 sm:h-8 animate-float-slow z-10"
+        viewBox="0 0 24 24" fill="none">
+        <path d="M12 2l2.39 4.84L19 8.1l-3.5 3.41.82 5.04L12 15.77 7.68 16.55l.82-5.04L5 8.1l4.61-1.26L12 2z"
+          fill="#FFF7A1" />
+      </svg>
+      <svg class="absolute right-4 sm:right-8 top-10 sm:top-14 w-8 sm:w-10 h-8 sm:h-10 opacity-80 animate-float z-10"
+        viewBox="0 0 24 24" fill="none">
+        <path
+          d="M20 17.58A4.42 4.42 0 0115.58 22H7.42A4.42 4.42 0 013 17.58 4.5 4.5 0 017.5 13H8a5 5 0 019.9-1.2A3.5 3.5 0 0120 17.58z"
+          fill="#B0E0E6" />
+      </svg>
+      <svg class="absolute left-6 sm:left-12 bottom-16 sm:bottom-20 w-5 sm:w-6 h-5 sm:h-6 animate-float-slow z-10"
+        viewBox="0 0 24 24" fill="none">
+        <path
+          d="M12 21s-6-4.35-8.5-6.5C1.85 12.73 3 9 6 8c2.28-.75 3.5 1 6 1s3.72-1.75 6-1c3 1 4.15 4.73 2.5 6.5C18 16.65 12 21 12 21z"
+          fill="#FFD1DC" />
+      </svg>
+
+      <div class="w-full max-w-5xl px-3 sm:px-4 md:px-6">
+        <!-- Header -->
+        <div class="flex items-center justify-center gap-2 mb-4 sm:mb-6 animate-slideDown">
+          <div class="text-center">
+            <h2 class="text-[#f04299] text-base sm:text-xl font-bold leading-tight">Birthday Wishes Cards 🎁</h2>
+            <div class="text-xs text-[#9a4c73] mt-0.5">Click each card to reveal a birthday message!</div>
+          </div>
+        </div>
+
+        <div
+          class="bg-[#FFF8E7] rounded-2xl sm:rounded-3xl p-3 sm:p-5 md:p-6 border border-pink-200 shadow-xl animate-fadeIn">
+
+          <!-- Grid Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-4 sm:mb-6">
+
+            <!-- Card 1 -->
+            <div
+              class="relative h-44 sm:h-48 md:h-52 cursor-pointer perspective-1000 group animate-slideUp flip-card-outer-item"
+              data-id="1">
+              <div class="relative w-full h-full transition-transform duration-700 preserve-3d inner-wrapper-3d">
+                <!-- Front side -->
+                <div
+                  class="absolute w-full h-full rounded-lg border-2 border-white shadow-lg backface-hidden overflow-hidden hover:shadow-xl hover:scale-105 transition-all duration-300">
+                  <div class="relative w-full h-full">
+                    <img src="imgs/pic1.gif" alt="Memory card" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-br from-pink-200 to-purple-200 opacity-25"></div>
+                    <div
+                      class="absolute bottom-2 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div
+                        class="px-2 py-1 bg-white/95 rounded-full text-xs font-medium text-[#9a4c73] border border-pink-100 shadow-lg backdrop-blur-sm animate-pulse">
+                        ✨ Open!</div>
+                    </div>
+                    <div class="absolute top-1.5 right-1.5 text-xs">✨</div>
+                  </div>
+                </div>
+                <!-- Back side -->
+                <div
+                  class="absolute w-full h-full bg-white rounded-lg border-2 border-pink-200 shadow-lg rotate-y-180 backface-hidden p-3 sm:p-4 flex flex-col justify-center">
+                  <div class="text-center space-y-2 h-full flex flex-col justify-center">
+                    <div class="flex-1 flex items-center justify-center">
+                      <div
+                        class="text-xs sm:text-sm leading-relaxed text-[#1b0d14] px-1 overflow-y-auto max-h-full font-primary">
+                        Happy Birthday to the girl who makes every day feel like a celebration! 🎉💕
+                      </div>
+                    </div>
+                    <div class="pt-1">
+                      <div
+                        class="px-2 py-1 bg-pink-50 rounded-full text-xs font-medium text-[#9a4c73] border border-pink-100 inline-block hover:bg-pink-100 transition-colors">
+                        Tap to flip back</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div
+              class="relative h-44 sm:h-48 md:h-52 cursor-pointer perspective-1000 group animate-slideUp flip-card-outer-item"
+              data-id="2" style="animation-delay: 0.2s;">
+              <div class="relative w-full h-full transition-transform duration-700 preserve-3d inner-wrapper-3d">
+                <div
+                  class="absolute w-full h-full rounded-lg border-2 border-white shadow-lg backface-hidden overflow-hidden hover:shadow-xl hover:scale-105 transition-all duration-300">
+                  <div class="relative w-full h-full">
+                    <img src="imgs/pic2.gif" alt="Memory card" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-200 to-teal-200 opacity-25"></div>
+                    <div
+                      class="absolute bottom-2 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div
+                        class="px-2 py-1 bg-white/95 rounded-full text-xs font-medium text-[#9a4c73] border border-pink-100 shadow-lg backdrop-blur-sm animate-pulse">
+                        ✨ Open!</div>
+                    </div>
+                    <div class="absolute top-1.5 right-1.5 text-xs">✨</div>
+                  </div>
+                </div>
+                <div
+                  class="absolute w-full h-full bg-white rounded-lg border-2 border-pink-200 shadow-lg rotate-y-180 backface-hidden p-3 sm:p-4 flex flex-col justify-center">
+                  <div class="text-center space-y-2 h-full flex flex-col justify-center">
+                    <div class="flex-1 flex items-center justify-center">
+                      <div
+                        class="text-xs sm:text-sm leading-relaxed text-[#1b0d14] px-1 overflow-y-auto max-h-full font-primary">
+                        Another year of being absolutely incredible, beautiful, and perfect just the way you are! ✨
+                      </div>
+                    </div>
+                    <div class="pt-1">
+                      <div
+                        class="px-2 py-1 bg-pink-50 rounded-full text-xs font-medium text-[#9a4c73] border border-pink-100 inline-block hover:bg-pink-100 transition-colors">
+                        Tap to flip back</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div
+              class="relative h-44 sm:h-48 md:h-52 cursor-pointer perspective-1000 group animate-slideUp flip-card-outer-item"
+              data-id="3" style="animation-delay: 0.4s;">
+              <div class="relative w-full h-full transition-transform duration-700 preserve-3d inner-wrapper-3d">
+                <div
+                  class="absolute w-full h-full rounded-lg border-2 border-white shadow-lg backface-hidden overflow-hidden hover:shadow-xl hover:scale-105 transition-all duration-300">
+                  <div class="relative w-full h-full">
+                    <img src="imgs/pic3.jpg" alt="Memory card" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-br from-yellow-200 to-orange-200 opacity-25"></div>
+                    <div
+                      class="absolute bottom-2 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div
+                        class="px-2 py-1 bg-white/95 rounded-full text-xs font-medium text-[#9a4c73] border border-pink-100 shadow-lg backdrop-blur-sm animate-pulse">
+                        ✨ Open!</div>
+                    </div>
+                    <div class="absolute top-1.5 right-1.5 text-xs">✨</div>
+                  </div>
+                </div>
+                <div
+                  class="absolute w-full h-full bg-white rounded-lg border-2 border-pink-200 shadow-lg rotate-y-180 backface-hidden p-3 sm:p-4 flex flex-col justify-center">
+                  <div class="text-center space-y-2 h-full flex flex-col justify-center">
+                    <div class="flex-1 flex items-center justify-center">
+                      <div
+                        class="text-xs sm:text-sm leading-relaxed text-[#1b0d14] px-1 overflow-y-auto max-h-full font-primary">
+                        May this new year bring you endless joy, love, and all the dreams your heart desires! 🌟💖
+                      </div>
+                    </div>
+                    <div class="pt-1">
+                      <div
+                        class="px-2 py-1 bg-pink-50 rounded-full text-xs font-medium text-[#9a4c73] border border-pink-100 inline-block hover:bg-pink-100 transition-colors">
+                        Tap to flip back</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Progress summary status -->
+          <div class="text-center py-2 sm:py-3">
+            <div class="text-xs sm:text-sm text-[#9a4c73] font-medium" id="cards-wishes-label">
+              Start discovering your birthday surprises ✨
+            </div>
+            <div class="mt-2 w-full max-w-xs mx-auto bg-pink-100 rounded-full h-1.5 overflow-hidden">
+              <div
+                class="h-full bg-gradient-to-r from-[#f04299] to-pink-400 rounded-full transition-all duration-500 ease-out"
+                id="cards-wishes-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Success Popup Modal -->
+      <div
+        class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 animate-fadeIn p-4 hidden"
+        id="cards-success-modal-backdrop">
+        <div
+          class="bg-white rounded-2xl p-5 sm:p-6 max-w-sm w-full mx-4 shadow-2xl animate-popUp border-2 border-pink-200 text-center">
+          <div class="text-3xl sm:text-4xl animate-bounce mb-2">🎉</div>
+          <h3 class="text-lg sm:text-xl font-bold text-[#f04299] mb-2">All Birthday Wishes Unlocked!</h3>
+          <p class="text-sm text-[#9a4c73] leading-relaxed mb-4">Each wish carries my love and hopes for your amazing
+            new year ahead. ✨</p>
+          <div class="space-y-2.5 pt-1">
+            <button
+              class="w-full inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#f04299] text-white font-semibold shadow-lg transition-all transform hover:scale-105 active:scale-95 hover:shadow-pink-300/50 focus:outline-none focus:ring-4 focus:ring-pink-300 text-sm"
+              id="btn-popup-proceed">
+              Open Final Birthday Letter 💌
+            </button>
+            <button class="w-full text-xs text-[#9a4c73] hover:text-[#f04299] transition-colors" id="btn-popup-stay">
+              Enjoy the wishes a bit longer
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: FINAL LETTER -->
+    <section class="page-section w-full hidden" id="page-final">
+      <!-- Decorative Hearts -->
+      <svg class="absolute top-10 left-10 w-6 h-6 text-pink-200 opacity-60 animate-bounce-slow z-10" viewBox="0 0 24 24"
+        fill="currentColor">
+        <path
+          d="M12 21s-6-4.35-8.5-6.5C1.85 12.73 3 9 6 8c2.28-.75 3.5 1 6 1s3.72-1.75 6-1c3 1 4.15 4.73 2.5 6.5C18 16.65 12 21 12 21z" />
+      </svg>
+      <svg class="absolute top-20 right-16 w-4 h-4 text-pink-300 opacity-50 animate-bounce-slow z-10"
+        viewBox="0 0 24 24" fill="currentColor" style="animation-delay: 0.5s;">
+        <path
+          d="M12 21s-6-4.35-8.5-6.5C1.85 12.73 3 9 6 8c2.28-.75 3.5 1 6 1s3.72-1.75 6-1c3 1 4.15 4.73 2.5 6.5C18 16.65 12 21 12 21z" />
+      </svg>
+      <svg class="absolute bottom-16 left-20 w-5 h-5 text-pink-200 opacity-40 animate-pulse z-10" viewBox="0 0 24 24"
+        fill="currentColor">
+        <path
+          d="M12 21s-6-4.35-8.5-6.5C1.85 12.73 3 9 6 8c2.28-.75 3.5 1 6 1s3.72-1.75 6-1c3 1 4.15 4.73 2.5 6.5C18 16.65 12 21 12 21z" />
+      </svg>
+
+      <!-- Kisses overlay -->
+      <div class="pointer-events-none fixed inset-0 z-40" id="final-kisses-overlay"></div>
+
+      <!-- Sealing Loader Overlay -->
+      <div class="fixed inset-0 z-50 flex items-center justify-center bg-[#fff0f4]/75 hidden"
+        id="final-sealing-loader-overlay">
+        <div class="flex flex-col items-center gap-3">
+          <div class="text-7xl animate-seal-spin">💌</div>
+          <div class="text-sm text-[#9a4c73]">Sealing your birthday wishes...</div>
+        </div>
+      </div>
+
+      <div class="w-full max-w-3xl px-4 sm:px-6 relative z-10">
+        <!-- Header -->
+        <div class="flex items-center justify-center gap-2 mb-6 animate-slideDown">
+          <div class="text-center">
+            <h2 class="text-[#f04299] text-lg sm:text-xl font-bold leading-tight">Final Birthday Letter</h2>
+            <div class="text-xs text-[#9a4c73] mt-1">A special message sealed with love 💕</div>
+          </div>
+        </div>
+
+        <div
+          class="bg-[#FFF8E7] rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-pink-200 shadow-xl animate-fadeIn relative">
+
+          <!-- Sticker floating -->
+          <div class="absolute -top-6 -right-6 animate-float-slow opacity-80 pointer-events-none z-10"
+            style="transform: rotate(15deg);">
+            <img src="imgs/lastletter.png" alt="Love Letter" class="w-28 h-auto object-contain drop-shadow-lg"
+              onerror="this.style.display='none'">
+          </div>
+
+          <!-- UNSEALED PANEL -->
+          <div class="relative transition-all duration-600" id="final-unsealed-content-card">
+            <div class="bg-white rounded-xl p-6 sm:p-8 shadow-inner border border-pink-100 min-h-[400px] relative">
+              <div
+                class="absolute inset-0 opacity-10 bg-gradient-to-br from-pink-50 to-transparent rounded-xl pointer-events-none">
+              </div>
+
+              <!-- Decors -->
+              <div class="absolute -top-2 -right-2 text-pink-300 text-sm animate-bounce-slow">💕</div>
+              <div class="absolute -bottom-2 -left-2 text-pink-300 text-xs animate-bounce-slow"
+                style="animation-delay: 0.5s;">💖</div>
+
+              <div class="relative z-10">
+                <div class="flex items-center justify-between mb-4 pb-3 border-b border-pink-100 relative">
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-full bg-[#f04299] flex items-center justify-center text-white text-sm">
+                      💌</div>
+                    <span class="text-sm font-semibold text-[#9a4c73]">Final Birthday Love Letter</span>
+                  </div>
+                </div>
+
+                <!-- Text content -->
+                <div class="font-handwriting text-sm sm:text-base leading-relaxed text-[#1b0d14] pb-6 pt-6">
+                  <div class="mb-4 text-[#f04299] font-medium">My dearest birthday princess,</div>
+                  <div class="space-y-4 mb-6">
+                    <p class="text-[#1b0d14]">May this new year bring you everything your heart desires and more joy
+                      than you can imagine.</p>
+                    <p class="text-[#7fbcd9]">Happy Birthday, my love. You deserve the world and so much more. 🎂✨</p>
+                  </div>
+                </div>
+
+                <!-- Action buttons footer -->
+                <div class="flex flex-col sm:flex-row justify-between gap-3 items-center border-t border-pink-100 pt-4">
+                  <div class="text-xs text-[#9a4c73]">Sealing will complete your birthday experience.</div>
+                  <div class="flex gap-3">
+                    <button
+                      class="rounded-full bg-gradient-to-r from-[#ff9aa8] to-[#ffd1dc] px-5 py-2.5 text-sm sm:text-base font-bold shadow-md hover:scale-105 transition text-white"
+                      id="btn-final-seal">
+                      Seal The Letter 🎂
+                    </button>
+                    <button
+                      class="rounded-full bg-[#9be7c4] px-4 py-2.5 text-sm sm:text-base font-medium shadow-md hover:brightness-95 transition"
+                      id="btn-final-restart-unsealed">
+                      Experience Again
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- SEALED PANEL -->
+          <div class="relative transition-all duration-600 hidden" id="final-sealed-content-card">
+            <div
+              class="bg-white rounded-xl p-8 sm:p-10 shadow-inner border border-pink-100 text-center relative min-h-[400px] flex flex-col justify-center">
+              <div
+                class="absolute inset-0 opacity-10 bg-gradient-to-br from-pink-50 to-transparent rounded-xl pointer-events-none">
+              </div>
+
+              <!-- Decors -->
+              <div class="absolute -top-2 -right-2 text-pink-300 text-sm animate-bounce-slow">💕</div>
+              <div class="absolute -bottom-2 -left-2 text-pink-300 text-xs animate-bounce-slow"
+                style="animation-delay: 0.5s;">💖</div>
+
+              <div class="relative z-10">
+                <div
+                  class="mx-auto mb-4 w-20 h-20 rounded-full bg-gradient-to-br from-[#ffbcd2] to-[#ffd1dc] flex items-center justify-center shadow-inner">
+                  <div class="text-4xl">💝</div>
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-black text-[#f04299] mb-2">Birthday Letter Sealed with Love</h2>
+                <p class="text-sm sm:text-base text-[#9a4c73] mb-5">Happy Birthday, My Everything 🎉</p>
+
+                <!-- Hearts row -->
+                <div class="flex justify-center gap-2 mb-5" id="final-sealed-pulse-hearts"></div>
+
+                <!-- Typewritten Signature -->
+                <div class="text-lg sm:text-xl font-semibold text-[#1b0d14] mb-1">
+                  <span class="text-[#c0396f]" id="final-sealed-sig-text"></span>
+                  <span class="inline-block w-1 h-5 bg-[#c0396f] ml-1 animate-cursor-blink"
+                    id="final-sealed-sig-cursor"></span>
+                </div>
+
+                <div class="text-xs text-[#9a4c73] mb-6" id="final-sealed-date-label"></div>
+
+                <!-- Buttons action -->
+                <div class="flex flex-col sm:flex-row justify-center gap-3">
+                  <button
+                    class="rounded-full bg-[#9be7c4] px-5 py-2.5 text-sm sm:text-base font-medium shadow hover:brightness-95 transition"
+                    id="btn-final-send-kisses">
+                    Send Birthday Kisses 💋
+                  </button>
+                  <button
+                    class="rounded-full bg-[#f04299] text-white px-5 py-2.5 text-sm sm:text-base font-semibold shadow hover:scale-105 transition"
+                    id="btn-final-restart-sealed">
+                    Experience Birthday Magic Again ✨
+                  </button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Audio elements referencing target path -->
+  <audio id="audio-file-1" src="music/music1.mp3" preload="auto"></audio>
+  <audio id="audio-file-2" src="music/music2.mp3" preload="auto"></audio>
+  <audio id="audio-file-3" src="music/music3.mp3" preload="auto"></audio>
+
+  <!-- Embed Stamp SVG inline template script for dynamic insertion -->
+  <script type="text/html" id="stamp-svg-template">
+    <svg width="80" height="80" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Heart Stamp">
+      <defs>
+        <filter id="grain" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="1" numOctaves="2" stitchTiles="stitch" result="noise" />
+          <feColorMatrix type="saturate" values="0" in="noise" result="mono" />
+          <feComponentTransfer in="mono" result="grain">
+            <feFuncA type="table" tableValues="0 0 0.15 0.45" />
+          </feComponentTransfer>
+          <feBlend in="SourceGraphic" in2="grain" mode="multiply" />
+        </filter>
+      </defs>
+      <g fill="#f04299" opacity="0.9" filter="url(#grain)">
+        <!-- Perforated edges circles -->
+        <circle cx="100" cy="12" r="3" /><circle cx="122" cy="13" r="3" /><circle cx="145" cy="18" r="3" />
+        <circle cx="165" cy="28" r="3" /><circle cx="180" cy="43" r="3" /><circle cx="190" cy="61" r="3" />
+        <circle cx="196" cy="81" r="3" /><circle cx="198" cy="100" r="3" /><circle cx="196" cy="120" r="3" />
+        <circle cx="190" cy="140" r="3" /><circle cx="180" cy="158" r="3" /><circle cx="165" cy="173" r="3" />
+        <circle cx="145" cy="183" r="3" /><circle cx="122" cy="188" r="3" /><circle cx="100" cy="189" r="3" />
+        <circle cx="78" cy="188" r="3" /><circle cx="55" cy="183" r="3" /><circle cx="35" cy="173" r="3" />
+        <circle cx="20" cy="158" r="3" /><circle cx="10" cy="140" r="3" /><circle cx="4" cy="120" r="3" />
+        <circle cx="2" cy="100" r="3" /><circle cx="4" cy="81" r="3" /><circle cx="10" cy="61" r="3" />
+        <circle cx="20" cy="43" r="3" /><circle cx="35" cy="28" r="3" /><circle cx="55" cy="18" r="3" />
+        <circle cx="78" cy="13" r="3" />
+      </g>
+      <circle cx="100" cy="100" r="72" stroke="#f04299" stroke-width="5" fill="none" opacity="0.95" />
+      <circle cx="100" cy="100" r="55" stroke="#f04299" stroke-width="2.5" fill="none" opacity="0.8" />
+      <path d="M100 82 C100 68 82 68 82 82 C82 96 100 108 100 108 C100 108 118 96 118 82 C118 68 100 68 100 82 Z" fill="#f04299" stroke="#9e2b3d" stroke-width="1" opacity="0.95" filter="url(#grain)" />
+      <path id="topArc" d="M50 90 A45 45 0 0 1 150 95" fill="none" />
+      <text font-size="14" text-anchor="middle" fill="#f04299" style="font-family: Montserrat, sans-serif; letter-spacing: 0.2em; font-weight: 600;">
+        <textPath href="#topArc" startOffset="50%">LOVE</textPath>
+      </text>
+      <path id="bottomArc" d="M155 110 A55 50 0 0 1 45 110" fill="none" />
+      <text font-size="12" text-anchor="middle" fill="#b23a4b" style="font-family: Montserrat, sans-serif; letter-spacing: 0.15em; font-weight: 500;">
+        <textPath href="#bottomArc" startOffset="50%">STAMPED</textPath>
+      </text>
+    </svg>
+  </script>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

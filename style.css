@@ -1,0 +1,816 @@
+/* style.css */
+
+/* Fonts settings and fallback rules */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Kalam:wght@300;400;700&display=swap');
+
+/* Original styling properties */
+.stars-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #ffb3e6, transparent),
+    radial-gradient(2px 2px at 40px 70px, #ffe066, transparent),
+    radial-gradient(1px 1px at 90px 40px, #87ceeb, transparent),
+    radial-gradient(1px 1px at 130px 80px, #98fb98, transparent),
+    radial-gradient(2px 2px at 160px 30px, #ffb3e6, transparent);
+  background-size: 200px 100px;
+  animation: twinkleBg 3s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.grid-paper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(255, 182, 193, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 182, 193, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Custom Webkit scrollbar matching App.tsx */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 179, 230, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #ffb3e6, #ffe066);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #ff9adb, #ffdc47);
+}
+
+/* Floating Dreamy Elements */
+.animate-float-slow {
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+.animate-float-rev {
+  animation: floatReverse 10s ease-in-out infinite;
+}
+
+.animate-pulse-tiny {
+  animation: pulseTiny 6s ease-in-out infinite;
+}
+
+.animate-gentle-bob {
+  animation: gentleBob 7s ease-in-out infinite;
+}
+
+.animate-twinkle-spark {
+  animation: twinkleSparkle 5s ease-in-out infinite;
+}
+
+.animate-birthday-float {
+  animation: birthdayFloat 6s ease-in-out infinite;
+}
+
+.animate-birthday-bounce {
+  animation: birthdayBounce 4s ease-in-out infinite;
+}
+
+.animate-birthday-wiggle {
+  animation: birthdayWiggle 3s ease-in-out infinite;
+}
+
+.animate-birthday-entrance {
+  animation: birthdayEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-sparkle-birthday {
+  animation: sparkleBirthday 2s ease-in-out infinite;
+}
+
+.animate-bounce-slow {
+  animation: bounceSlow 3s ease-in-out infinite;
+}
+
+.animate-cursor-blink {
+  animation: cursorBlink 1s infinite;
+}
+
+/* Page transitions wrapping */
+.page-container {
+  transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+  opacity: 1;
+}
+
+.page-container.transitioning {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.page-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* KEYFRAMES DECLARATIONS */
+@keyframes twinkleBg {
+  0% {
+    opacity: 0.3;
+  }
+
+  100% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes floatSlow {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(6deg) scale(1.05);
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 0.85;
+  }
+}
+
+@keyframes floatReverse {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: translateY(10px) rotate(-6deg) scale(1.03);
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 0.85;
+  }
+}
+
+@keyframes pulseTiny {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes gentleBob {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(5deg);
+    opacity: 0.8;
+  }
+}
+
+@keyframes twinkleSparkle {
+
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.6;
+  }
+
+  25% {
+    transform: scale(1.2) rotate(90deg);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(0.8) rotate(180deg);
+    opacity: 0.4;
+  }
+
+  75% {
+    transform: scale(1.1) rotate(270deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes birthdayFloat {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(5deg) scale(1.05);
+  }
+}
+
+@keyframes birthdayBounce {
+
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-12px) scale(1.1);
+  }
+}
+
+@keyframes birthdayWiggle {
+
+  0%,
+  100% {
+    transform: rotate(-20deg);
+  }
+
+  25% {
+    transform: rotate(-25deg) translateY(-2px);
+  }
+
+  75% {
+    transform: rotate(-15deg) translateY(-2px);
+  }
+}
+
+@keyframes birthdayEntrance {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes sparkleBirthday {
+
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.3) rotate(180deg);
+    opacity: 1;
+  }
+}
+
+@keyframes bounceSlow {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes cursorBlink {
+
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 3D CAKE SECTION - IMPORTED EXACTLY FROM CAKE.TSX STYLE BLOCK */
+.cake-wrapper {
+  position: relative;
+  width: 250px;
+  height: 200px;
+  margin: 0 auto;
+}
+
+.cake {
+  position: relative;
+  width: 250px;
+  height: 200px;
+}
+
+.cake>* {
+  position: absolute;
+}
+
+.plate {
+  width: 270px;
+  height: 110px;
+  position: absolute;
+  bottom: -10px;
+  left: -10px;
+  background: linear-gradient(135deg, #e8e8e8, #d1d1d1);
+  border-radius: 50%;
+  box-shadow:
+    0 2px 0 #b8b8b8,
+    0 4px 0 #b8b8b8,
+    0 5px 40px rgba(0, 0, 0, 0.3);
+}
+
+.layer {
+  position: absolute;
+  display: block;
+  width: 250px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b4513, #6b3410);
+  box-shadow:
+    0 2px 0px #954a18,
+    0 4px 0px #7a3d14,
+    0 6px 0px #7a3c14,
+    0 8px 0px #7a3c13,
+    0 10px 0px #793c13,
+    0 12px 0px #793b13,
+    0 14px 0px #793b12,
+    0 16px 0px #783b12,
+    0 18px 0px #783a12,
+    0 20px 0px #783a11,
+    0 22px 0px #773a11,
+    0 24px 0px #773911,
+    0 26px 0px #773910,
+    0 28px 0px #763910,
+    0 30px 0px #763810;
+}
+
+.layer-top {
+  top: 0px;
+}
+
+.layer-middle {
+  top: 33px;
+}
+
+.layer-bottom {
+  top: 66px;
+}
+
+.icing {
+  top: 2px;
+  left: 5px;
+  background: linear-gradient(135deg, #fff0f5, #ffe4e1);
+  width: 240px;
+  height: 90px;
+  border-radius: 50%;
+  position: absolute;
+  box-shadow: inset 0 2px 8px rgba(255, 182, 193, 0.3);
+}
+
+.icing::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  bottom: 6px;
+  left: 5px;
+  background: linear-gradient(135deg, #fff5f8, #ffe7eb);
+  box-shadow:
+    0 0 8px rgba(255, 192, 203, 0.4),
+    0 0 8px rgba(255, 192, 203, 0.4),
+    0 0 8px rgba(255, 192, 203, 0.4);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.drip {
+  display: block;
+  width: 50px;
+  height: 60px;
+  border-bottom-left-radius: 25px;
+  border-bottom-right-radius: 25px;
+  background: linear-gradient(180deg, #fff0f5, #ffe4e1);
+}
+
+.drip1 {
+  top: 53px;
+  left: 5px;
+  transform: skewY(15deg);
+  height: 48px;
+  width: 40px;
+  background: linear-gradient(180deg, #fff0f5, #ffb6c1);
+}
+
+.drip2 {
+  top: 69px;
+  left: 181px;
+  transform: skewY(-15deg);
+  background: linear-gradient(180deg, #fff0f5, #ffb6c1);
+}
+
+.drip3 {
+  top: 54px;
+  left: 90px;
+  width: 80px;
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+  background: linear-gradient(180deg, #fff0f5, #ffb6c1);
+}
+
+.candle {
+  background: linear-gradient(135deg, #ff1493, #dc143c);
+  width: 16px;
+  height: 50px;
+  border-radius: 8px / 4px;
+  top: -20px;
+  left: 50%;
+  margin-left: -8px;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(220, 20, 60, 0.4);
+}
+
+.candle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff69b4, #ff1493);
+}
+
+.flame {
+  position: absolute;
+  background: radial-gradient(circle, #ffd700 0%, #ff8c00 30%, #ff4500 70%);
+  width: 15px;
+  height: 35px;
+  border-radius: 10px 10px 10px 10px / 25px 25px 10px 10px;
+  top: -34px;
+  left: 50%;
+  margin-left: -7.5px;
+  z-index: 10;
+  box-shadow:
+    0 0 10px rgba(255, 140, 0, 0.6),
+    0 0 20px rgba(255, 140, 0, 0.6),
+    0 0 60px rgba(255, 69, 0, 0.4),
+    0 0 80px rgba(255, 69, 0, 0.4);
+  transform-origin: 50% 90%;
+  animation: cake-flicker 1s ease-in-out alternate infinite;
+}
+
+@keyframes cake-flicker {
+  0% {
+    transform: skewX(5deg);
+    box-shadow:
+      0 0 10px rgba(255, 140, 0, 0.3),
+      0 0 20px rgba(255, 140, 0, 0.3),
+      0 0 60px rgba(255, 69, 0, 0.2),
+      0 0 80px rgba(255, 69, 0, 0.2);
+  }
+
+  25% {
+    transform: skewX(-5deg);
+    box-shadow:
+      0 0 10px rgba(255, 140, 0, 0.6),
+      0 0 20px rgba(255, 140, 0, 0.6),
+      0 0 60px rgba(255, 69, 0, 0.4),
+      0 0 80px rgba(255, 69, 0, 0.4);
+  }
+
+  50% {
+    transform: skewX(10deg);
+    box-shadow:
+      0 0 10px rgba(255, 140, 0, 0.4),
+      0 0 20px rgba(255, 140, 0, 0.4),
+      0 0 60px rgba(255, 69, 0, 0.3),
+      0 0 80px rgba(255, 69, 0, 0.3);
+  }
+
+  75% {
+    transform: skewX(-10deg);
+    box-shadow:
+      0 0 10px rgba(255, 140, 0, 0.5),
+      0 0 20px rgba(255, 140, 0, 0.5),
+      0 0 60px rgba(255, 69, 0, 0.4),
+      0 0 80px rgba(255, 69, 0, 0.4);
+  }
+
+  100% {
+    transform: skewX(5deg);
+    box-shadow:
+      0 0 10px rgba(255, 140, 0, 0.6),
+      0 0 20px rgba(255, 140, 0, 0.6),
+      0 0 60px rgba(255, 69, 0, 0.4),
+      0 0 80px rgba(255, 69, 0, 0.4);
+  }
+}
+
+/* Additional layout styles */
+.envelope-sparkle {
+  position: absolute;
+  pointer-events: none;
+  font-size: 14px;
+  animation: sparkle-drift 1s ease forwards;
+}
+
+@keyframes sparkle-drift {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2) translateY(-10px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.8) translateY(-25px);
+  }
+}
+
+.cake-cut-sparkle {
+  position: absolute;
+  pointer-events: none;
+  animation: sparkle-pop 1s ease forwards;
+}
+
+@keyframes sparkle-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.3);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8) translateY(-40px);
+  }
+}
+
+/* 3D CARDS FLIP SYSTEM FOR TAILWIND */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.inner-wrapper-3d {
+  transform-style: preserve-3d;
+}
+
+.flip-card-outer-item.flipped .inner-wrapper-3d {
+  transform: rotateY(180deg);
+}
+
+/* Confetti falls on page */
+.confetti-piece-wrapper {
+  position: absolute;
+  animation: confetti-fall linear infinite;
+  pointer-events: none;
+}
+
+.confetti-piece-inner {
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-10px) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Music Wave animations */
+.animate-music-bar-1 {
+  animation: music-bar-1 1s ease-in-out infinite;
+}
+
+.animate-music-bar-2 {
+  animation: music-bar-2 1s ease-in-out infinite;
+}
+
+.animate-music-bar-3 {
+  animation: music-bar-3 1s ease-in-out infinite;
+}
+
+@keyframes music-bar-1 {
+
+  0%,
+  100% {
+    transform: scaleY(0.4);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes music-bar-2 {
+
+  0%,
+  100% {
+    transform: scaleY(0.6);
+  }
+
+  50% {
+    transform: scaleY(1.2);
+  }
+}
+
+@keyframes music-bar-3 {
+
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+
+  50% {
+    transform: scaleY(0.9);
+  }
+}
+
+/* Sealing loading spin */
+@keyframes spinSeal {
+  0% {
+    transform: rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+
+  50% {
+    transform: rotate(180deg) scale(1.1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: rotate(360deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-seal-spin {
+  animation: spinSeal 1.4s ease-in-out forwards;
+}
+
+/* Pulse heart animation */
+.animate-pulse-heart {
+  animation: pulseHeart 1.1s ease-in-out infinite;
+}
+
+@keyframes pulseHeart {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
+/* Kiss particles system */
+.kiss-particle {
+  position: absolute;
+  bottom: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation: kissRise 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+
+.kiss-particle .sparkle {
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.6) 40%, transparent 60%);
+  border-radius: 50%;
+  opacity: 0.9;
+  transform-origin: center;
+  animation: sparklePop 0.8s ease-out forwards;
+}
+
+@keyframes kissRise {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg) scale(0.9);
+    opacity: 0.95;
+  }
+
+  30% {
+    transform: translateY(-30px) translateX(var(--driftX, 0px)) rotate(var(--rot, 0deg)) scale(1.05);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-140px) translateX(var(--driftX, 0px)) rotate(calc(var(--rot, 0deg) * 1.3)) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes sparklePop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+
+  30% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(0.8);
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+/* Responsive scaling for small mobile screens (e.g. iPhone SE, narrow viewports) */
+@media (max-width: 375px) {
+  #envelope-interactive {
+    transform: scale(0.85);
+    transform-origin: center;
+    margin-top: -15px;
+    margin-bottom: -15px;
+  }
+
+  #cake-interactive-board {
+    transform: scale(0.85);
+    transform-origin: center;
+    margin-top: -15px;
+    margin-bottom: -15px;
+  }
+}
+
+@media (max-width: 340px) {
+  #envelope-interactive {
+    transform: scale(0.75);
+    margin-top: -25px;
+    margin-bottom: -25px;
+  }
+
+  #cake-interactive-board {
+    transform: scale(0.75);
+    margin-top: -25px;
+    margin-bottom: -25px;
+  }
+}
